@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+:root {
+  /* Token warna resmi UKM PCC (DESIGN.md) */
+  --pcc-primary: #03418C;
+  --pcc-deep: #022859;
+  --pcc-dark: #011B3D;
+  --pcc-cobalt: #1B5EB8;
+  --pcc-soft: #EEF4FB;
+  --pcc-surface: #F7F9FC;
+  --pcc-border: #DCE5F2;
+  --pcc-ink: #0B172A;
+  --pcc-muted: #475569;
+  --pcc-white: #FFFFFF;
+
+  /* Skala tata letak Bento */
+  --pcc-container-max: 1200px;
+  --pcc-gap: 16px;
+  --pcc-radius-tile: 20px;
+  --pcc-radius-btn: 10px;
+  --pcc-padding-tile: 24px;
+  --pcc-section-gap-desktop: 96px;
+  --pcc-section-gap-mobile: 64px;
+
+  /* Tipografi */
+  --pcc-font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --pcc-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --pcc-text-hero: clamp(1.95rem, 1.15rem + 4.1vw, 4.5rem);
+  --pcc-text-section: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+}
+
+@theme inline {
+  --color-pcc-primary: var(--pcc-primary);
+  --color-pcc-deep: var(--pcc-deep);
+  --color-pcc-dark: var(--pcc-dark);
+  --color-pcc-cobalt: var(--pcc-cobalt);
+  --color-pcc-soft: var(--pcc-soft);
+  --color-pcc-surface: var(--pcc-surface);
+  --color-pcc-border: var(--pcc-border);
+  --color-pcc-ink: var(--pcc-ink);
+  --color-pcc-muted: var(--pcc-muted);
+  --color-pcc-white: var(--pcc-white);
+
+  --font-display: var(--pcc-font-display);
+  --font-sans: var(--pcc-font-sans);
+
+  --radius-tile: var(--pcc-radius-tile);
+  --radius-btn: var(--pcc-radius-btn);
+
+  --spacing-bento-gap: var(--pcc-gap);
+  --spacing-tile: var(--pcc-padding-tile);
+  --container-pcc: var(--pcc-container-max);
+}
+
+@layer base {
+  html {
+    background-color: var(--pcc-surface);
+    color: var(--pcc-ink);
+    font-family: var(--pcc-font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--pcc-surface);
+    color: var(--pcc-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--pcc-font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    max-inline-size: 70ch;
+    text-wrap: pretty;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  /* Focus ring aksesibel: 2px --pcc-cobalt (putih di atas latar biru) */
+  :where(a:any-link, button, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--pcc-cobalt);
+    outline-offset: 2px;
+  }
+
+  .on-blue :where(a:any-link, button, summary, [tabindex]:not([tabindex="-1"])):focus-visible,
+  .on-blue:focus-visible {
+    outline: 2px solid var(--pcc-white);
+    outline-offset: 2px;
+  }
+}
+
+/* Utilitas tipografi DESIGN.md */
+.pcc-heading-hero {
+  font-family: var(--pcc-font-display);
+  font-weight: 700;
+  font-size: var(--pcc-text-hero);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.pcc-heading-section {
+  font-family: var(--pcc-font-display);
+  font-weight: 700;
+  font-size: var(--pcc-text-section);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Wadah utama dan jarak antarseksi */
+.pcc-container {
+  inline-size: 100%;
+  max-inline-size: var(--pcc-container-max);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 640px) {
+  .pcc-container {
+    padding-inline: 24px;
+  }
+}
+
+.pcc-section {
+  padding-block: var(--pcc-section-gap-mobile);
+  scroll-margin-top: 84px;
+}
+
+@media (min-width: 1024px) {
+  .pcc-section {
+    padding-block: var(--pcc-section-gap-desktop);
+  }
+}
+
+/* Bento grid auto-rows (DESIGN.md: minmax(180px, auto)) */
+.pcc-bento-grid {
+  grid-auto-rows: var(--bento-row-height, minmax(180px, auto));
+}
+
+/* Efek zoom foto kartu: 1.03 selama 200ms, hormati prefers-reduced-motion */
+.pcc-media-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pcc-media-img {
+    transition: transform 200ms ease-out;
+  }
+
+  .pcc-media-card:hover .pcc-media-img,
+  .pcc-media-card:focus-visible .pcc-media-img {
+    transform: scale(1.03);
+  }
+}
+
+/* Utilitas aksesibilitas: skip link / visually hidden */
+.visually-hidden:not(:focus):not(:active) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Navbar responsif: popover saat sempit, inline flex saat muat */
+.site-header {
+  box-shadow: 0 0 0 rgba(1, 27, 61, 0);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 8px 24px -12px rgba(1, 27, 61, 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: box-shadow 250ms ease-out;
+  }
+}
+
+.site-header .header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-header .menu-button {
+  anchor-name: --pcc-menu-button;
+}
+
+.site-header:not(.is-wide) .site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.75rem;
+  inset-block-start: anchor(--pcc-menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(80dvw, 18rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin-block-start: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--pcc-border);
+  border-radius: 16px;
+  background-color: var(--pcc-white);
+  box-shadow: 0 12px 32px -12px rgba(1, 27, 61, 0.24);
+  overflow: auto;
+  list-style: none;
+}
+
+.site-header:not(.is-wide) .site-menu:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
+.site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  list-style: none;
+}
+
+.site-header .nav-link {
+  position: relative;
+}
+
+.site-header .nav-link[aria-current="page"] {
+  color: var(--pcc-primary);
+  background-color: var(--pcc-soft);
+}
+
+.site-header .nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.5rem 0;
+  border-block-end: 2px solid var(--pcc-primary);
+}
+
+@media (forced-colors: active) {
+  .site-header .nav-link[aria-current="page"]::after {
+    border-block-end-color: Highlight;
+  }
+}
+
+/* Tab unit struktur organisasi — dukungan tema terang dan latar biru */
+.pcc-tablist {
+  scrollbar-width: thin;
+  scroll-snap-type: inline proximity;
+}
+
+.pcc-tab {
+  position: relative;
+  color: var(--pcc-muted);
+  scroll-snap-align: start;
+}
+
+.pcc-tab[aria-selected="true"] {
+  color: var(--pcc-primary);
+}
+
+.pcc-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--pcc-primary);
+}
+
+.on-blue .pcc-tab {
+  color: rgba(238, 244, 251, 0.85);
+}
+
+.on-blue .pcc-tab:hover {
+  color: var(--pcc-white);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.on-blue .pcc-tab[aria-selected="true"] {
+  color: var(--pcc-white);
+}
+
+.on-blue .pcc-tab[aria-selected="true"]::after {
+  border-block-end-color: var(--pcc-white);
+}
+
+@media (forced-colors: active) {
+  .pcc-tab[aria-selected="true"]::after,
+  .on-blue .pcc-tab[aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+}
+
+/* 7-Layers PCC stacked slab styling */
+.pcc-layer-btn {
+  border-inline-start-width: 5px;
+  border-inline-start-color: var(--layer-accent, var(--pcc-primary));
+}
+
+.pcc-layer-btn.is-active {
+  border-inline-start-color: var(--pcc-deep);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pcc-layer-btn {
+    transition:
+      background-color 180ms ease-out,
+      border-color 180ms ease-out,
+      color 180ms ease-out,
+      translate 180ms ease-out;
+  }
+
+  .pcc-layer-btn.is-active {
+    translate: 6px 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .pcc-layer-btn.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Pemotongan deskripsi maksimal 2 baris (DESIGN.md §6) */
+.pcc-line-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: clip;
+}
+
+/* Focus ring inset untuk tombol media penuh di dalam tile overflow-clip */
+.pcc-tile-btn:focus-visible {
+  outline: 3px solid var(--pcc-white);
+  outline-offset: -5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pcc-tile-btn:focus-visible .pcc-media-img {
+    transform: scale(1.03);
+  }
+}
+
+/* Lightbox native <dialog> dan penguncian scroll latar belakang */
+.pcc-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+.pcc-lightbox::backdrop {
+  background-color: rgba(1, 27, 61, 0.84);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
