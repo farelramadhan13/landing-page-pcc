@@ -280,6 +280,7 @@ export function StrukturSection() {
                               <img
                                 src={pccLogoUrl}
                                 alt=""
+                                loading="lazy"
                                 className="absolute -right-10 -bottom-10 h-44 w-44 object-contain opacity-[0.08] brightness-0 invert"
                               />
                             ) : null

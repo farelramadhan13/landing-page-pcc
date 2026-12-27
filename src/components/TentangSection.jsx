@@ -99,6 +99,7 @@ export function TentangSection() {
                 <img
                   src={pccLogoUrl}
                   alt="Logo UKM Polytechnic Computer Club"
+                  loading="lazy"
                   className="h-36 w-36 object-contain lg:h-40 lg:w-40"
                 />
               ) : (
@@ -122,6 +123,7 @@ export function TentangSection() {
                 <img
                   src={pccLogoUrl}
                   alt=""
+                  loading="lazy"
                   className="absolute -right-10 -bottom-10 h-52 w-52 object-contain opacity-[0.08] brightness-0 invert"
                 />
               ) : null

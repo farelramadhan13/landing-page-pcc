@@ -116,6 +116,7 @@ export function Footer() {
                   <img
                     src={pccLogoUrl}
                     alt="Logo UKM PCC"
+                    loading="lazy"
                     className="h-full w-full object-contain"
                   />
                 ) : (
